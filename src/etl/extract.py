@@ -51,3 +51,26 @@ class OpenAlexExtractor:
         params = {"search": query, "per_page": limit}
         response = self.client.get("topics", params=params)
         return response.get("results", [])
+
+    def fetch_count(self, endpoint: str, filter_str: Optional[str] = None) -> int:
+        """Retorna apenas meta.count da entidade sem trafegar registros."""
+        params: Dict[str, Any] = {"per_page": 1}
+        if filter_str:
+            params["filter"] = filter_str
+
+        response = self.client.get(endpoint, params=params)
+        return response.get("meta", {}).get("count", 0)
+
+    def fetch_group_by(
+        self,
+        endpoint: str,
+        group_by: str,
+        filter_str: Optional[str] = None
+    ) -> List[Dict[str, Any]]:
+        """Executa agregacao nativa group_by na API."""
+        params: Dict[str, Any] = {"group_by": group_by}
+        if filter_str:
+            params["filter"] = filter_str
+
+        response = self.client.get(endpoint, params=params)
+        return response.get("group_by", [])

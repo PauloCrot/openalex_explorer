@@ -46,3 +46,19 @@ def filter_general_international_collaboration(client: OpenAlexClient, limit: in
         "select": "id,title,countries_distinct_count"
     }
     return client.get("works", params=params)
+def build_works_country_filter(country_codes: List[str]) -> str:
+    """Retorna string de filtro OR para Works por pais de autoria."""
+    codes_str = "|".join([c.upper() for c in country_codes])
+    return f"authorships.countries:{codes_str}"
+
+
+def build_authors_country_filter(country_codes: List[str]) -> str:
+    """Retorna string de filtro OR para Authors pela ultima instituicao conhecida."""
+    codes_str = "|".join([c.upper() for c in country_codes])
+    return f"last_known_institutions.country_code:{codes_str}"
+
+
+def build_institutions_country_filter(country_codes: List[str]) -> str:
+    """Retorna string de filtro OR para Institutions por pais."""
+    codes_str = "|".join([c.upper() for c in country_codes])
+    return f"country_code:{codes_str}"

@@ -1,4 +1,4 @@
-from typing import Dict, Any
+from typing import Any, Dict
 
 
 def parse_institution_summary(inst_data: Dict[str, Any]) -> Dict[str, Any]:
@@ -11,7 +11,7 @@ def parse_institution_summary(inst_data: Dict[str, Any]) -> Dict[str, Any]:
     primary_topic = topics[0].get("display_name") if topics else None
 
     return {
-        "id": inst_data.get("id"),
+        "id": (inst_data.get("id") or "").split("/")[-1] or None,
         "ror": inst_data.get("ror"),
         "display_name": inst_data.get("display_name"),
         "country_code": inst_data.get("country_code"),
