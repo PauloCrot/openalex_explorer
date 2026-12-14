@@ -43,6 +43,7 @@ openalex_explorer/
 │   └── config.py                   # Configurações globais, diretório de saída e lista dos 33 países
 ├── main.py                         # Ponto de entrada da aplicação CLI
 └── requirements.txt                # Dependências do projeto
+```
 
 ---
 
